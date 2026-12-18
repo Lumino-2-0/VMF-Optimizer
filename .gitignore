@@ -45,3 +45,4 @@ Makefile
 # System
 .DS_Store
 Thumbs.db
+RELEASE_NOTES.md

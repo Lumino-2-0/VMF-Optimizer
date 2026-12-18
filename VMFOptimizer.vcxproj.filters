@@ -33,9 +33,6 @@
     <ClCompile Include="src\Visibility.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="tmp_base\main_gui.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Geometry.h">
@@ -68,6 +65,7 @@
     <None Include="Directory.Build.targets" />
     <None Include="tests\SmokeTests.ps1" />
     <None Include=".github\workflows\build.yml" />
+    <None Include="RELEASE_NOTES.md" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="tmp_base\valid_snippet.txt" />
