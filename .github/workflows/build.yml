@@ -1,0 +1,44 @@
+name: Windows build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Locate Visual Studio
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.Component.MSBuild Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vs) { throw 'Visual Studio C++ build tools not found' }
+          "VSROOT=$vs" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Build Release x64
+        shell: pwsh
+        run: |
+          & "$env:VSROOT\MSBuild\Current\Bin\MSBuild.exe" VMFOptimizer.vcxproj /m /t:Rebuild /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143 /nologo
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Test visibility geometry
+        shell: cmd
+        run: |
+          call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat"
+          cl /nologo /EHsc /std:c++17 /TP tests\VisibilityTests.inc src\Geometry.cpp src\Visibility.cpp /Fe:VisibilityTests.exe
+          if errorlevel 1 exit /b 1
+          VisibilityTests.exe
+          if errorlevel 1 exit /b 1
+      - name: Test command-line safety
+        shell: pwsh
+        run: .\tests\SmokeTests.ps1 -Executable Builds\VMFOptimizer.exe
+      - name: Package application
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path dist | Out-Null
+          Copy-Item Builds\VMFOptimizer.exe, README.md, LICENSE -Destination dist
+          Compress-Archive -Path dist\* -DestinationPath VMFOptimizer-windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VMFOptimizer-windows-x64
+          path: VMFOptimizer-windows-x64.zip

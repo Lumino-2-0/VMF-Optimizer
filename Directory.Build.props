@@ -1,0 +1,8 @@
+<Project>
+  <ItemDefinitionGroup>
+	<ClCompile>
+	  <LanguageStandard>stdcpp17</LanguageStandard>
+	  <RuntimeLibrary Condition="'$(Configuration)'=='Release'">MultiThreaded</RuntimeLibrary>
+	</ClCompile>
+  </ItemDefinitionGroup>
+</Project>

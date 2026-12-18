@@ -1,0 +1,5 @@
+<Project>
+  <ItemGroup>
+	<ClCompile Remove="tmp_base\main_gui.cpp" />
+  </ItemGroup>
+</Project>

@@ -1,8 +1,8 @@
-﻿#pragma once
 #include <vector>
-#include "VMFParser.h"   // On utilise les structs déjà définis ici
+#include "VMFParser.h"
 
 namespace Visibility {
-    // Détecte les faces cachées dans un ensemble de brushes
-    void DetectHiddenFaces(std::vector<Brush>& brushes);
+    // Detects hidden faces in a set of brushes.
+    // verbose: print every hidden face. threads: 0 = automatic (all cores).
+    void DetectHiddenFaces(std::vector<Brush>& brushes, bool verbose = false, unsigned threads = 0);
 }

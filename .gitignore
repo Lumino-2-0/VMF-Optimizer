@@ -3,6 +3,20 @@
 bin/
 obj/
 out/
+/Builds/
+/Pre-Builds/
+/dist/
+/*.obj
+/*.exe
+/*.zip
+
+# Local maps and scratch data (the tracked test fixture remains tracked)
+/maps/*.vmf
+/maps/*.vmx
+/*.vmf
+/*.vmx
+/tmp_base/
+/.stfolder/
 
 # Visual Studio
 .vs/

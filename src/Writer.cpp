@@ -40,17 +40,17 @@ static bool ReplaceMaterialLine(std::string& line, const std::string& newMat) {
     return true;
 }
 
-void Writer::ApplyNodraw(const std::string& srcPath,
-    const std::string& dstPath,
+void Writer::ApplyNodraw(const std::filesystem::path& srcPath,
+    const std::filesystem::path& dstPath,
     const std::vector<Brush>& brushes)
 {
     std::ifstream in(srcPath);
     std::ofstream out(dstPath, std::ios::trunc);
 
     if (!in.is_open() || !out.is_open()) {
-        // On ne throw pas ici pour rester soft, mais on pourrait
-        std::cerr << "Writer: failed to open input or output file.\n";
-        return;
+
+        throw std::runtime_error("Failed to open input or output VMF.");
+
     }
 
     // On s'aligne sur l'ordre exact rencontré lors du parsing :
@@ -214,7 +214,7 @@ void Writer::ApplyNodraw(const std::string& srcPath,
     }
 
     in.close();
-    out.close();
+    out.close(); if (in.bad() || !out) throw std::runtime_error("Failed while reading or writing VMF.");
 
-    std::cout << "Optimized VMF written to " << dstPath << "\n";
+    std::cout << "Temporary VMF written successfully.\n";
 }

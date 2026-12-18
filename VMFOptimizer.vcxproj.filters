@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Fichiers sources">
@@ -21,13 +21,19 @@
     <ClCompile Include="src\main.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="src\Visibility.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="src\VMFParser.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="src\Writer.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="src\BVH.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Visibility.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="tmp_base\main_gui.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
   </ItemGroup>
@@ -44,5 +50,26 @@
     <ClInclude Include="src\Writer.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
+    <ClInclude Include="src\BVH.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="maps\test_map_2.vmf" />
+    <None Include="src\GeometryPolys.inc">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </None>
+    <None Include="tmp_base\patch_invalid.ps1" />
+    <None Include="tmp_base\patch_valid.ps1" />
+    <None Include="tests\VisibilityTests.inc">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </None>
+    <None Include="Directory.Build.props" />
+    <None Include="Directory.Build.targets" />
+    <None Include="tests\SmokeTests.ps1" />
+    <None Include=".github\workflows\build.yml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="tmp_base\valid_snippet.txt" />
   </ItemGroup>
 </Project>
