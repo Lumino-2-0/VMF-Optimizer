@@ -10,11 +10,14 @@ out/
 /*.exe
 /*.zip
 
-# Local maps and scratch data (the tracked test fixture remains tracked)
+# Local maps and scratch data; keep the CI test fixture
 /maps/*.vmf
+!/maps/test_map.vmf
 /maps/*.vmx
+/maps/Put Your Test MAP HERE
 /*.vmf
 /*.vmx
+/out_alpha.txt
 /tmp_base/
 /.stfolder/
 
